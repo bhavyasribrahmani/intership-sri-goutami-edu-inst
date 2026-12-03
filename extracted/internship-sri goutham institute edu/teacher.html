@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal - Student Performance Analyzer</title>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i data-lucide="brain-circuit" class="nav-brand-icon"></i>
+        <span>Student Performance Analyzer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="student.html" class="nav-link">Student Portal</a></li>
+        <li><a href="teacher.html" class="nav-link active">Teacher Portal</a></li>
+        <li><a href="chatbot.html" class="nav-link">AI Assistant</a></li>
+        <li id="authNavContainer">
+          <a href="login.html" class="btn btn-secondary" style="padding: 6px 14px;">Sign In</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="dashboard-title-area">
+        <h2>Teacher Administration Workspace</h2>
+        <p>Monitor cohort metrics, filter academic risk indicators, and manage student registries.</p>
+      </div>
+      <div class="header-controls">
+        <button id="addStudentBtn" class="btn">
+          <i data-lucide="plus-circle"></i> Add Student Record
+        </button>
+        <button id="teacherDownloadBtn" class="btn btn-secondary">
+          <i data-lucide="download"></i> Download Report
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- KPI Stats Section -->
+      <section class="grid-kpis" id="teacherKpiGrid" aria-label="Cohort Overview Metrics">
+        <!-- Card 1: Total Students -->
+        <article class="card kpi-card">
+          <div class="kpi-details">
+            <span class="kpi-label">Total Registered</span>
+            <span class="kpi-value" id="tKpiTotal">0</span>
+            <span class="kpi-trend trend-up">
+              <i data-lucide="users" style="width: 12px; height: 12px; margin-right: 2px;"></i> Cohort size
+            </span>
+          </div>
+          <div class="kpi-icon-container">
+            <i data-lucide="users"></i>
+          </div>
+        </article>
+
+        <!-- Card 2: Average CGPA -->
+        <article class="card kpi-card">
+          <div class="kpi-details">
+            <span class="kpi-label">Cohort Class CGPA</span>
+            <span class="kpi-value" id="tKpiCgpa">0.00</span>
+            <span class="kpi-trend trend-up" id="tKpiCgpaTrend">
+              <i data-lucide="graduation-cap" style="width: 12px; height: 12px; margin-right: 2px;"></i> Class mean
+            </span>
+          </div>
+          <div class="kpi-icon-container">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+        </article>
+
+        <!-- Card 3: Attendance Rate -->
+        <article class="card kpi-card">
+          <div class="kpi-details">
+            <span class="kpi-label">Cohort Attendance</span>
+            <span class="kpi-value" id="tKpiAttendance">0%</span>
+            <span class="kpi-trend trend-up" id="tKpiAttendanceTrend">
+              <i data-lucide="calendar" style="width: 12px; height: 12px; margin-right: 2px;"></i> Average rate
+            </span>
+          </div>
+          <div class="kpi-icon-container">
+            <i data-lucide="calendar-check"></i>
+          </div>
+        </article>
+
+        <!-- Card 4: High Academic Risks -->
+        <article class="card kpi-card">
+          <div class="kpi-details">
+            <span class="kpi-label">High Risk Alerts</span>
+            <span class="kpi-value" id="tKpiRisk">0</span>
+            <span class="kpi-trend trend-down" id="tKpiRiskTrend" style="color: var(--danger);">
+              <i data-lucide="shield-alert" style="width: 12px; height: 12px; margin-right: 2px;"></i> Requires review
+            </span>
+          </div>
+          <div class="kpi-icon-container" style="color: var(--danger); background-color: var(--danger-bg);">
+            <i data-lucide="shield-alert"></i>
+          </div>
+        </article>
+      </section>
+
+      <!-- Filter Controls Bar -->
+      <section class="card filter-bar" aria-label="Filters and Search">
+        <div class="search-wrapper">
+          <i data-lucide="search" class="search-icon-pos" style="width: 16px; height: 16px;"></i>
+          <input type="text" id="teacherSearch" class="search-input" placeholder="Search by name, branch, or grade..."
+            aria-label="Search students">
+        </div>
+
+        <select id="filterBranch" class="form-select" style="width: auto; min-width: 150px;"
+          aria-label="Filter by Branch">
+          <option value="ALL">All Branches</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="Electronics & Communication">Electronics &amp; Comm.</option>
+          <option value="Electrical & Electronics">Electrical &amp; Electronics</option>
+          <option value="Mechanical Eng.">Mechanical Eng.</option>
+          <option value="Civil Eng.">Civil Eng.</option>
+        </select>
+
+        <select id="filterSemester" class="form-select" style="width: auto; min-width: 150px;"
+          aria-label="Filter by Semester">
+          <option value="ALL">All Semesters</option>
+          <option value="Semester 1">Semester 1</option>
+          <option value="Semester 2">Semester 2</option>
+          <option value="Semester 3">Semester 3</option>
+          <option value="Semester 4">Semester 4</option>
+          <option value="Semester 5">Semester 5</option>
+          <option value="Semester 6">Semester 6</option>
+          <option value="Semester 7">Semester 7</option>
+          <option value="Semester 8">Semester 8</option>
+        </select>
+
+        <select id="filterRisk" class="form-select" style="width: auto; min-width: 150px;"
+          aria-label="Filter by Risk Level">
+          <option value="ALL">All Risk Levels</option>
+          <option value="Low">Low Risk</option>
+          <option value="Medium">Medium Risk</option>
+          <option value="High">High Risk</option>
+        </select>
+
+        <select id="sortCgpa" class="form-select" style="width: auto; min-width: 150px;" aria-label="Sort by CGPA">
+          <option value="NONE">Sort: Default</option>
+          <option value="HIGH_TO_LOW">CGPA: High to Low</option>
+          <option value="LOW_TO_HIGH">CGPA: Low to High</option>
+        </select>
+      </section>
+
+      <!-- Registry Table Section -->
+      <section class="table-section-container" aria-label="Student Registry List">
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom: 20px;">
+            Student Performance Registry
+            <i data-lucide="table" class="text-secondary" style="width: 18px; height: 18px;"></i>
+          </h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Branch</th>
+                  <th>Semester</th>
+                  <th>CGPA</th>
+                  <th>Attendance</th>
+                  <th>Predicted Grade</th>
+                  <th>Risk Level</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody">
+                <!-- Table row details rendered dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Analytical Graphs Section -->
+      <section class="grid-charts" aria-label="Cohort Analytical Charts">
+        <!-- Grade Distribution Chart -->
+        <article class="card">
+          <h3 class="card-title">
+            Cohort Grade Distribution
+            <i data-lucide="bar-chart-2" class="text-secondary" style="width: 18px; height: 18px;"></i>
+          </h3>
+          <div class="chart-container">
+            <canvas id="teacherGradeChart"></canvas>
+          </div>
+        </article>
+
+        <!-- Department Performance Means -->
+        <article class="card">
+          <h3 class="card-title">
+            Department Performance Means
+            <i data-lucide="pie-chart" class="text-secondary" style="width: 18px; height: 18px;"></i>
+          </h3>
+          <div class="chart-container">
+            <canvas id="teacherBranchChart"></canvas>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <p class="submission-tag">Internship Project Submission – Student Performance Analyzer</p>
+      <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal: Add Student Record -->
+  <div class="modal" id="addStudentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Add New Student Record</h3>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="addStudentForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="newStudentName">Student Name</label>
+          <input type="text" id="newStudentName" class="form-input" placeholder="e.g. Rahul Verma" required>
+        </div>
+
+        <div class="form-group">
+          <label for="newStudentEmail">Email Address</label>
+          <input type="email" id="newStudentEmail" class="form-input" placeholder="e.g. rahul@college.edu" required>
+        </div>
+
+        <div class="form-grid-2col">
+          <div class="form-group">
+            <label for="newStudentBranch">Branch / Major</label>
+            <select id="newStudentBranch" class="form-select" required>
+              <option value="" disabled selected>Select Branch</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics & Communication">Electronics &amp; Comm.</option>
+              <option value="Electrical & Electronics">Electrical &amp; Electronics</option>
+              <option value="Mechanical Eng.">Mechanical Eng.</option>
+              <option value="Civil Eng.">Civil Eng.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newStudentSemester">Semester</label>
+            <select id="newStudentSemester" class="form-select" required>
+              <option value="" disabled selected>Semester</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Semester 5">Semester 5</option>
+              <option value="Semester 6">Semester 6</option>
+              <option value="Semester 7">Semester 7</option>
+              <option value="Semester 8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2col">
+          <div class="form-group">
+            <label for="newStudentCgpa">Current CGPA (0.00 - 10.00)</label>
+            <input type="number" id="newStudentCgpa" class="form-input" min="0" max="10" step="0.01"
+              placeholder="e.g. 8.24" required>
+          </div>
+          <div class="form-group">
+            <label for="newStudentAttendance">Attendance (%)</label>
+            <input type="number" id="newStudentAttendance" class="form-input" min="0" max="100" placeholder="e.g. 88.5"
+              required>
+          </div>
+        </div>
+
+        <div class="form-grid-2col">
+          <div class="form-group">
+            <label for="newStudentInternals">Internal Marks (%)</label>
+            <input type="number" id="newStudentInternals" class="form-input" min="0" max="100" placeholder="e.g. 82"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="newStudentAssignment">Assignment Score (%)</label>
+            <input type="number" id="newStudentAssignment" class="form-input" min="0" max="100" placeholder="e.g. 90"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newStudentStudyHours">Weekly Study Hours</label>
+          <input type="number" id="newStudentStudyHours" class="form-input" min="0" max="100" placeholder="e.g. 12"
+            required>
+        </div>
+
+        <div
+          style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px; border-top:1px solid var(--border-color); padding-top:16px;">
+          <button type="button" id="modalCancelBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

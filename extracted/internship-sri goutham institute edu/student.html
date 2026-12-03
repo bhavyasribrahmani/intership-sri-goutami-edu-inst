@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - Student Performance Analyzer</title>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i data-lucide="brain-circuit" class="nav-brand-icon"></i>
+        <span>Student Performance Analyzer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="student.html" class="nav-link active">Student Portal</a></li>
+        <li><a href="teacher.html" class="nav-link">Teacher Portal</a></li>
+        <li><a href="chatbot.html" class="nav-link">AI Assistant</a></li>
+        <li id="authNavContainer">
+          <a href="login.html" class="btn btn-secondary" style="padding: 6px 14px;">Sign In</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="dashboard-title-area">
+        <h2>Student Performance Analyzer Portal</h2>
+        <p>Review your student profile, edit metrics, and run AI predictive models.</p>
+      </div>
+    </header>
+
+    <!-- Main Portal Grid -->
+    <main class="student-grid">
+
+      <!-- Left Column: Profile Card + Inputs Form -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+
+        <!-- Student Profile Card -->
+        <article class="card" id="studentProfileCard" style="border-left: 6px solid var(--info);">
+          <h3 class="card-title" style="margin-bottom: 14px;">
+            Student Profile
+            <i data-lucide="user" class="text-secondary" style="width: 18px; height: 18px;"></i>
+          </h3>
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+            <div
+              style="width: 48px; height: 48px; border-radius: 50%; background-color: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;"
+              id="profileInitials">
+              --
+            </div>
+            <div>
+              <h4 style="font-size: 15px; font-weight: 700;" id="profileName">Guest Student</h4>
+              <p style="font-size: 12px; color: var(--text-secondary);" id="profileEmail">student@college.edu</p>
+            </div>
+          </div>
+          <div
+            style="font-size: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 12px;">
+            <div><span style="color: var(--text-secondary);">Branch:</span> <strong id="profileBranch">--</strong></div>
+            <div><span style="color: var(--text-secondary);">Semester:</span> <strong id="profileSemester">--</strong>
+            </div>
+            <div style="grid-column: span 2;"><span style="color: var(--text-secondary);">Registered On:</span> <strong
+                id="profileRegDate">--</strong></div>
+          </div>
+        </article>
+
+        <!-- Input Parameters Form Card -->
+        <section class="card" aria-label="Input Academic Details">
+          <h3 class="card-title">
+            Update Academic Metrics
+            <i data-lucide="edit-3" class="text-secondary" style="width: 18px; height: 18px;"></i>
+          </h3>
+
+          <form id="studentAnalysisForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="studentName">Student Name</label>
+              <input type="text" id="studentName" class="form-input" placeholder="e.g. Aarav Sharma" required>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label for="studentBranch">Branch / Major</label>
+                <select id="studentBranch" class="form-select" required>
+                  <option value="" disabled selected>Select Branch</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Electronics & Communication">Electronics &amp; Comm.</option>
+                  <option value="Electrical & Electronics">Electrical &amp; Electronics</option>
+                  <option value="Mechanical Eng.">Mechanical Eng.</option>
+                  <option value="Civil Eng.">Civil Eng.</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="studentSemester">Semester</label>
+                <select id="studentSemester" class="form-select" required>
+                  <option value="" disabled selected>Semester</option>
+                  <option value="Semester 1">Semester 1</option>
+                  <option value="Semester 2">Semester 2</option>
+                  <option value="Semester 3">Semester 3</option>
+                  <option value="Semester 4">Semester 4</option>
+                  <option value="Semester 5">Semester 5</option>
+                  <option value="Semester 6">Semester 6</option>
+                  <option value="Semester 7">Semester 7</option>
+                  <option value="Semester 8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label for="studentCgpa">Current CGPA (0.00 - 10.00)</label>
+                <input type="number" id="studentCgpa" class="form-input" min="0" max="10" step="0.01"
+                  placeholder="e.g. 8.24" required>
+              </div>
+              <div class="form-group">
+                <label for="studentAttendance">Attendance (%)</label>
+                <input type="number" id="studentAttendance" class="form-input" min="0" max="100" placeholder="e.g. 88.5"
+                  required>
+              </div>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label for="studentInternals">Internal Marks (%)</label>
+                <input type="number" id="studentInternals" class="form-input" min="0" max="100" placeholder="e.g. 82.0"
+                  required>
+              </div>
+              <div class="form-group">
+                <label for="studentAssignment">Assignment Score (%)</label>
+                <input type="number" id="studentAssignment" class="form-input" min="0" max="100" placeholder="e.g. 90.0"
+                  required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="studentStudyHours">Weekly Study Hours</label>
+              <input type="number" id="studentStudyHours" class="form-input" min="0" max="100" placeholder="e.g. 12"
+                required>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">
+              <i data-lucide="refresh-cw"></i> Analyze &amp; Update Profile
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Analysis Results Area -->
+      <section class="analysis-result-area" aria-label="Analysis Results">
+
+        <!-- Results Card Wrapper -->
+        <div class="result-card" id="analysisResultsCard">
+
+          <!-- Case 1: Empty State (Awaiting submission) -->
+          <div class="result-empty-state" id="analysisEmptyState">
+            <i data-lucide="line-chart" style="width: 54px; height: 54px;"></i>
+            <h3>Awaiting Input Parameters</h3>
+            <p style="margin-top: 6px; font-size: 13px; max-width: 360px;">Configure your academic metrics on the left
+              panel and click <strong>"Analyze &amp; Update Profile"</strong> to launch the AI prediction engine.</p>
+          </div>
+
+          <!-- Case 2: Loading State -->
+          <div class="spinner-container" id="analysisLoadingState" style="display: none; padding: 120px 0;">
+            <div class="spinner"></div>
+            <div>
+              <strong>Processing Academic Data...</strong>
+              <p style="font-size: 12px; margin-top: 4px;">Applying predictive regression &amp; classification rules...
+              </p>
+            </div>
+          </div>
+
+          <!-- Case 3: Output State (Populated dynamically) -->
+          <div id="analysisResultContent" style="display: none;">
+            <div class="card-title" style="margin-bottom: 20px;">
+              AI Performance Analysis Result
+              <span id="analysisBadge" class="badge badge-success">Analyzed</span>
+            </div>
+
+            <!-- Score display gauge -->
+            <div class="score-display-wrapper">
+              <div class="score-gauge">
+                <span class="score-value" id="resPerformanceScore">91%</span>
+                <span class="score-label">Performance Score</span>
+              </div>
+              <div class="score-details-list">
+                <div class="score-detail-item">
+                  <span class="score-detail-label">Predicted Grade</span>
+                  <span class="score-detail-value" id="resPredictedGrade">Grade A</span>
+                </div>
+                <div class="score-detail-item">
+                  <span class="score-detail-label">Risk Level Indicator</span>
+                  <span id="resRiskLevel" class="badge badge-success" style="width: fit-content; margin-top: 2px;">Low
+                    Risk</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Strengths and Weaknesses -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+              <div class="insights-block strengths">
+                <h4 class="insights-subtitle">
+                  <i data-lucide="check-circle" style="width:14px; height:14px; color:var(--success);"></i> Strengths
+                </h4>
+                <div class="insights-content" style="font-size:12px;" id="resStrengths">
+                  - High attendance rates.
+                </div>
+              </div>
+              <div class="insights-block improvements">
+                <h4 class="insights-subtitle">
+                  <i data-lucide="alert-triangle" style="width:14px; height:14px; color:var(--warning);"></i> Weaknesses
+                </h4>
+                <div class="insights-content" style="font-size:12px;" id="resWeaknesses">
+                  - Study hours are below class averages.
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparison Chart Container -->
+            <div
+              style="margin-bottom: 24px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px;">
+              <h4
+                style="font-size:12px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                <i data-lucide="activity" style="width:14px; height:14px;"></i> Metrics vs. Class Average
+              </h4>
+              <div style="position:relative; height: 160px; width: 100%;">
+                <canvas id="studentComparisonChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Action Recommendations -->
+            <div>
+              <h4 style="font-size:12px; font-weight:600; color:var(--text-secondary); text-transform:uppercase;">AI
+                Action Recommendations</h4>
+              <div class="recommendations-list" id="resRecommendations">
+                <!-- Recommendations cards populated here -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="container footer">
+    <p class="submission-tag">Internship Project Submission – Student Performance Analyzer</p>
+    <p>&copy; 2026. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

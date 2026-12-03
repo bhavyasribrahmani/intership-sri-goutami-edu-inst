@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Student Performance Analyzer</title>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i data-lucide="brain-circuit" class="nav-brand-icon"></i>
+        <span>Student Performance Analyzer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="student.html" class="nav-link">Student Portal</a></li>
+        <li><a href="teacher.html" class="nav-link">Teacher Portal</a></li>
+        <li><a href="chatbot.html" class="nav-link">AI Assistant</a></li>
+        <li id="authNavContainer">
+          <a href="login.html" class="btn btn-secondary" style="padding: 6px 14px;">Sign In</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Signup Form Wrapper -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2 class="auth-title" id="signupFormTitle">Student Sign Up</h2>
+        <p class="auth-subtitle" id="signupFormSubtitle">Create an account to track your academic progress</p>
+      </div>
+
+      <!-- Role Toggler -->
+      <div class="role-selector" id="signupRoleSelector">
+        <button type="button" class="role-btn active" data-role="student">Student Portal</button>
+        <button type="button" class="role-btn" data-role="teacher">Teacher Portal</button>
+      </div>
+
+      <!-- Signup Form -->
+      <form id="signupForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" class="form-input" placeholder="e.g. Aarav Sharma" required
+            autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="e.g. name@college.edu" required
+            autocomplete="email">
+        </div>
+
+        <!-- Dynamic Academic Fields Wrapper (Hidden for Teacher Role) -->
+        <div id="studentFieldsContainer">
+          <div class="form-group">
+            <label for="signupBranch">Academic Branch / Department</label>
+            <select id="signupBranch" class="form-select">
+              <option value="" disabled selected>Select Department</option>
+              <option value="Computer Science">Computer Science &amp; Eng.</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics & Communication">Electronics &amp; Comm. Eng.</option>
+              <option value="Electrical & Electronics">Electrical &amp; Electronics Eng.</option>
+              <option value="Mechanical Eng.">Mechanical Engineering</option>
+              <option value="Civil Eng.">Civil Engineering</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signupSemester">Current Semester</label>
+            <select id="signupSemester" class="form-select">
+              <option value="" disabled selected>Select Semester</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Semester 5">Semester 5</option>
+              <option value="Semester 6">Semester 6</option>
+              <option value="Semester 7">Semester 7</option>
+              <option value="Semester 8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" class="form-input" placeholder="Create a secure password" required
+            autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn"
+          style="width: 100%; margin-top: 10px; padding: 12px; font-weight: 600; font-size: 15px;">
+          <i data-lucide="user-plus"></i> Register New Account
+        </button>
+      </form>
+
+      <div class="auth-footer" style="display:flex; flex-direction:column; gap:10px;">
+        <div>Already have an account? <a href="login.html" class="auth-link" style="font-weight: 600;">Login</a></div>
+        <div
+          style="font-size: 11px; border-top: 1px solid var(--border-color); padding-top: 8px; margin-top: 4px; color: var(--text-secondary);">
+          Portal Selection:
+          <a href="#" class="auth-link" id="quickLinkStudentSignup" style="margin: 0 2px;">Student Signup</a> |
+          <a href="#" class="auth-link" id="quickLinkTeacherSignup" style="margin: 0 2px;">Teacher Signup</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="container footer">
+    <p class="submission-tag">Internship Project Submission – Student Performance Analyzer</p>
+    <p>&copy; 2026. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CDN scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

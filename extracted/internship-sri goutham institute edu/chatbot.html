@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Academic Assistant - Student Performance Analyzer</title>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i data-lucide="brain-circuit" class="nav-brand-icon"></i>
+        <span>Student Performance Analyzer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="student.html" class="nav-link">Student Portal</a></li>
+        <li><a href="teacher.html" class="nav-link">Teacher Portal</a></li>
+        <li><a href="chatbot.html" class="nav-link active">AI Assistant</a></li>
+        <li id="authNavContainer">
+          <a href="login.html" class="btn btn-secondary" style="padding: 6px 14px;">Sign In</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 32px;">
+
+    <!-- Chatbot Workspace Grid -->
+    <main class="chatbot-layout">
+
+      <!-- History Sidebar -->
+      <aside class="chat-sidebar" aria-label="Chat History">
+        <button id="newChatBtn" class="btn" style="width: 100%;">
+          <i data-lucide="plus"></i> New Chat Session
+        </button>
+
+        <h4
+          style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-top: 10px;">
+          Recent Conversations</h4>
+
+        <div class="chat-history" id="chatHistoryList">
+          <div class="history-item active" data-id="h1">
+            <i data-lucide="message-square" style="width: 14px; height: 14px;"></i>
+            <span>GPA Optimization Strategy</span>
+          </div>
+          <div class="history-item" data-id="h2">
+            <i data-lucide="message-square" style="width: 14px; height: 14px;"></i>
+            <span>Mathematics Study Tips</span>
+          </div>
+          <div class="history-item" data-id="h3">
+            <i data-lucide="message-square" style="width: 14px; height: 14px;"></i>
+            <span>CS Labs Submission Aid</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <section class="chat-main" aria-label="AI Chat Window">
+
+        <!-- Header -->
+        <div class="chat-header">
+          <div class="chat-bot-avatar">
+            <i data-lucide="bot" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div class="chat-bot-info">
+            <h3>AI Academic Assistant</h3>
+            <div class="chat-status-indicator">
+              <span class="status-dot"></span>
+              <span>Online | Predictive Model Agent</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat History Area -->
+        <div class="chat-body" id="chatBodyContainer">
+
+          <!-- Welcoming Message -->
+          <div class="chat-message bot">
+            <div class="msg-bubble">
+              Hello! I am your AI Academic Assistant. I can analyze your metrics, suggest customized study routes, or
+              help you debug test preparation plans. What are we studying today?
+            </div>
+            <span class="msg-time" id="welcomeTime">12:00 PM</span>
+          </div>
+
+        </div>
+
+        <!-- Input Field Container -->
+        <div class="chat-input-bar">
+          <input type="text" id="chatInputField" class="chat-input"
+            placeholder="Ask about study hours, revision guides, or risk mitigation..." aria-label="Type message">
+          <button id="chatSendBtn" class="btn" aria-label="Send message">
+            <i data-lucide="send"></i>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="container footer" style="margin-top: 20px;">
+    <p class="submission-tag">Internship Project Submission – Student Performance Analyzer</p>
+    <p>&copy; 2026. All rights reserved.</p>
+  </footer>
+
+  <!-- CDN scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

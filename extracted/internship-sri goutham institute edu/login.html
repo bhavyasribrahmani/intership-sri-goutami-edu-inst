@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Student Performance Analyzer</title>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <i data-lucide="brain-circuit" class="nav-brand-icon"></i>
+        <span>Student Performance Analyzer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="student.html" class="nav-link">Student Portal</a></li>
+        <li><a href="teacher.html" class="nav-link">Teacher Portal</a></li>
+        <li><a href="chatbot.html" class="nav-link">AI Assistant</a></li>
+        <li id="authNavContainer">
+          <a href="login.html" class="btn btn-secondary active" style="padding: 6px 14px;">Sign In</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Login Form Wrapper -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2 class="auth-title" id="loginFormTitle">Student Login</h2>
+        <p class="auth-subtitle" id="loginFormSubtitle">Access your academic progress and analysis tools</p>
+      </div>
+
+      <!-- Role Toggler -->
+      <div class="role-selector" id="loginRoleSelector">
+        <button type="button" class="role-btn active" data-role="student">Student Portal</button>
+        <button type="button" class="role-btn" data-role="teacher">Teacher Portal</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input"
+            placeholder="student@college.edu or teacher@college.edu" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-input"
+            placeholder="Enter password (e.g. student123 or teacher123)" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn"
+          style="width: 100%; margin-top: 10px; padding: 12px; font-weight: 600; font-size: 15px;">
+          <i data-lucide="log-in"></i> Sign In to Account
+        </button>
+      </form>
+
+      <div class="auth-footer" style="display:flex; flex-direction:column; gap:10px;">
+        <div>Don't have an account? <a href="signup.html" class="auth-link" style="font-weight: 600;">Sign Up</a></div>
+        <div
+          style="font-size: 11px; border-top: 1px solid var(--border-color); padding-top: 8px; margin-top: 4px; color: var(--text-secondary);">
+          Portal Selection:
+          <a href="#" class="auth-link" id="quickLinkStudentLogin" style="margin: 0 2px;">Student Login</a> |
+          <a href="#" class="auth-link" id="quickLinkTeacherLogin" style="margin: 0 2px;">Teacher Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="container footer">
+    <p class="submission-tag">Internship Project Submission – Student Performance Analyzer</p>
+    <p>&copy; 2026. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- CDN scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
